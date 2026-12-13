@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Rota's basis conjecture for rank at most 3
+  author: Markus Pattung
+  authors:
+  - Markus Pattung
+  responsible_maintainers:
+  - Markus Pattung
+  license: Apache-2.0
+  description: 'For any matroid M of rank n ≤ 3 and any n pairwise disjoint bases B 0, ..., B (n - 1),
+    there exist n pairwise disjoint transversal bases C 0, ..., C (n - 1) such that (C i ∩ B j).ncard
+    = 1 for all i, j : Fin n.'
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05B35
+sources:
+- title: An exchange property of matroid
+  authors:
+  - W. Chan
+  id: https://doi.org/10.1016/0012-365X(94)00090-6
+  location: Discrete Mathematics 146 (1995), 299-302
+  type: article
+  relationship: formalizes
+  author_endorsement: not-contacted
+- title: On the relations of various conjectures on Latin squares and straightening coefficients
+  authors:
+  - R. Huang
+  - G.-C. Rota
+  id: https://doi.org/10.1016/0012-365X(94)90114-7
+  location: Discrete Mathematics 128 (1994), 225-236
+  type: article
+  relationship: background
+  author_endorsement: not-contacted
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/Wikipedia/RotaBasisConjecture.lean
+  relationship: builds-on
+  note: Proves RotaBasisConjecture.rota_basis_conjecture.variants.rank_le_three with the exact upstream
+    type.
+status:
+  scope: Formalizes Rota's basis conjecture for matroids of rank at most 3, handling arbitrary matroids
+    including parallel elements and non-representable rank-3 matroids.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: RotaBasisConjecture.rota_basis_conjecture.variants.rank_le_three
+    file: Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: Human-directed AI-assisted Lean formalization
+    tool_setup: Lean and Mathlib v4.35.0, leanexport, con-ron, nanoda, and Lake Comparator.
+    prompting_notes: Split on rank n in {0, 1, 2, 3}. Cases n = 0 and n = 1 are immediate; n = 2 follows
+      from distinct parallelism classes of basis elements. For n = 3, match B 0 and B 1 into three independent
+      pairs generating rank-2 flats and apply a 3x3 Hall matching trichotomy against B 2. Shared-line
+      obstructions resolve directly by two rank-2 matchings with the three off-line elements; concurrent-line
+      obstructions resolve by a single swap when two lines coincide or via pigeonhole on a line meeting
+      B 2 uniquely at the concurrency point.
+fidelity:
+  divergences: The target has the exact upstream type with zero extra helper definitions.
+review:
+  status: self-assessed
+  notes: Verified against Lean/Mathlib v4.35.0 with strict autoImplicit disabled, pp.all statement equality,
+    axiom allowlist [propext, Classical.choice, Quot.sound], and three independent kernels (Lean default,
+    con-ron, nanoda).
+alignment:
+  namespace: RotaBasisConjecture
+  definitions: []
+  statements:
+  - RotaBasisConjecture.rota_basis_conjecture.variants.rank_le_three
+acknowledgements: Built on Lean 4, Mathlib, and Formal Conjectures. See NOTICE for attribution.
